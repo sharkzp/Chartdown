@@ -4,6 +4,10 @@ All notable changes to the Chartdown language and its reference implementation. 
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING — a line that gives its blobs two different sizes is refused** ([#456](https://github.com/Nossimonov/Chartdown/issues/456)). `mud m : blob H7 size=5 blob K3 size=1` checked clean, and the second size was dropped: pairs belong to the line, so every blob on it takes the first. Put each size on a line of its own. Several blobs sharing one `size=` are unchanged.
+
 ### Fixed
 
 - **A `[labels]` override moves the label for every reference the parser accepts** ([#455](https://github.com/Nossimonov/Chartdown/issues/455)). Each renderer looked the target up again by explicit id or exact name, so a display-name slug ([#369](https://github.com/Nossimonov/Chartdown/issues/369)) checked clean and was then ignored, and a region map drew both the name and the raw slug. The parser now records what it resolved (`targetLine`, an addition to the AST) and all three renderers read that. Features standing in several cells and freestanding walls, which lost the override by other routes, honour it too, and a hexcrawl route or region is no longer named twice. On a region map an override by id now prints the entity's name instead of the id. An override whose hint cannot be placed there (a river `north`, a region map's `along`) is reported and leaves the name at its default position, where a region map used to drop the name in silence. **An override is withheld from player renders along with what it names**: a region map printed a hidden entity's name on the players' sheet, and a hexcrawl an `unexplored` hex's.
